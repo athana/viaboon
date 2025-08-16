@@ -1,9 +1,15 @@
+"use client";
+
+import { useState } from 'react';
 import Image from "next/image";
 import { Search } from "lucide-react";
-import Link from "next/link";
 import MobileLayout from "@/components/MobileLayout";
+import ProjectList from '@/components/ProjectList';
+import DonationData from '@/components/DonationData';
 
 export default function HomePage() {
+  const [activeTab, setActiveTab] = useState('projects');
+
   return (
     <MobileLayout>
       {/* User Profile */}
@@ -32,48 +38,24 @@ export default function HomePage() {
 
       {/* Tabs */}
       <nav className="flex justify-around border-b-2 border-gray-200 mb-6 text-gray-600 font-semibold">
-        <button className="py-3 px-2 text-purple-600 border-b-4 border-purple-600">โครงการ</button>
-        <button className="py-3 px-2">ข้อมูล</button>
+        <button 
+          onClick={() => setActiveTab('projects')}
+          className={`py-3 px-2 ${activeTab === 'projects' ? 'text-purple-600 border-b-4 border-purple-600' : ''}`}>
+          โครงการ
+        </button>
+        <button 
+          onClick={() => setActiveTab('data')}
+          className={`py-3 px-2 ${activeTab === 'data' ? 'text-purple-600 border-b-4 border-purple-600' : ''}`}>
+          ข้อมูล
+        </button>
         <button className="py-3 px-2">ตรวจสอบ</button>
         <button className="py-3 px-2">ยื่นภาษี</button>
       </nav>
 
-      {/* Project Cards */}
-      <section className="space-y-6 pb-24">
-        {/* Card 1 */}
-        <Link href="/project/1">
-          <div className="rounded-2xl overflow-hidden shadow-lg bg-white active:scale-95 transition-transform duration-200">
-            <div className="relative h-48">
-              <Image src="/assets/project_education.jpeg" alt="การศึกษา" fill className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
-                <h2 className="text-white font-bold text-2xl">การศึกษา</h2>
-                <div className="flex items-center text-white/90 text-sm mt-2">
-                  <span>9 May, 2024</span>
-                  <span className="mx-2">|</span>
-                  <span>10PM - 01AM</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Link>
+      {/* Content based on active tab */}
+      {activeTab === 'projects' && <ProjectList />}
+      {activeTab === 'data' && <DonationData />}
 
-        {/* Card 2 */}
-        <Link href="/project/2">
-          <div className="rounded-2xl overflow-hidden shadow-lg bg-white active:scale-95 transition-transform duration-200">
-            <div className="relative h-48">
-              <Image src="/assets/project_flood.jpeg" alt="น้ำท่วมเชียงราย" fill className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
-                <h2 className="text-white font-bold text-2xl">น้ำท่วมเชียงราย</h2>
-                <div className="flex items-center text-white/90 text-sm mt-2">
-                  <span>9 May, 2024</span>
-                  <span className="mx-2">|</span>
-                  <span>10PM - 01AM</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Link>
-      </section>
     </MobileLayout>
   );
 }
