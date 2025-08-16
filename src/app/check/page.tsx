@@ -22,7 +22,7 @@ export default function CheckPage() {
         <div className="bg-green-50 border-2 border-green-200 p-6 rounded-xl flex flex-col items-center">
             <CheckCircle className="text-green-500 mb-4" size={48}/>
             <h2 className="text-xl font-semibold text-green-800">Verified</h2>
-            <p className="text-green-700 mt-2">Your donation to 'Education for Kids' has been successfully recorded.</p>
+            <p className="text-green-700 mt-2">Your donation to &apos;Education for Kids&apos; has been successfully recorded.</p>
         </div>
       </div>
     </MobileLayout>

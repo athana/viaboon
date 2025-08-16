@@ -9,7 +9,7 @@ export default function ProfilePage() {
         {/* Profile Header */}
         <div className="flex flex-col items-center mb-8">
           <div className="w-24 h-24 rounded-full bg-gray-300 overflow-hidden border-4 border-white shadow-lg mb-4">
-            <Image src="https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg" alt="User Avatar" width={96} height={96} className="object-cover w-full h-full" />
+            <Image src="/assets/user_avatar.jpeg" alt="User Avatar" width={96} height={96} className="object-cover w-full h-full" />
           </div>
           <h1 className="font-bold text-2xl text-gray-800">สมหมาย ใจดี</h1>
           <p className="text-md text-gray-600">somsai.j@email.com</p>

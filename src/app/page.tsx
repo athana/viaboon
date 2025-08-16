@@ -8,7 +8,7 @@ export default function HomePage() {
       {/* User Profile */}
       <section className="flex items-center gap-4 mb-6">
         <div className="w-16 h-16 rounded-full bg-gray-300 overflow-hidden border-2 border-white shadow-md">
-          <Image src="https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg" alt="User Avatar" width={64} height={64} className="object-cover w-full h-full" />
+          <Image src="/assets/user_avatar.jpeg" alt="User Avatar" width={64} height={64} className="object-cover w-full h-full" />
         </div>
         <div>
           <h1 className="font-bold text-xl text-gray-800">สมหมาย ใจดี</h1>
@@ -42,7 +42,7 @@ export default function HomePage() {
         {/* Card 1 */}
         <div className="rounded-2xl overflow-hidden shadow-lg bg-white">
           <div className="relative h-48">
-            <Image src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg" alt="การศึกษา" fill className="object-cover" />
+            <Image src="/assets/project_education.jpeg" alt="การศึกษา" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
               <h2 className="text-white font-bold text-2xl">การศึกษา</h2>
               <div className="flex items-center text-white/90 text-sm mt-2">
@@ -57,7 +57,7 @@ export default function HomePage() {
         {/* Card 2 */}
         <div className="rounded-2xl overflow-hidden shadow-lg bg-white">
           <div className="relative h-48">
-            <Image src="https://images.pexels.com/photos/1467435/pexels-photo-1467435.jpeg" alt="น้ำท่วมเชียงราย" fill className="object-cover" />
+            <Image src="/assets/project_flood.jpeg" alt="น้ำท่วมเชียงราย" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
               <h2 className="text-white font-bold text-2xl">น้ำท่วมเชียงราย</h2>
               <div className="flex items-center text-white/90 text-sm mt-2">

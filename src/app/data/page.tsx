@@ -29,7 +29,7 @@ export default function DataPage() {
             <h2 className="text-lg font-semibold text-gray-700">Monthly Donations</h2>
           </div>
           <div className="relative h-48 w-full">
-            <Image src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg" alt="Donation Chart" fill className="object-cover rounded-lg"/>
+            <Image src="/assets/chart_donations.jpeg" alt="Donation Chart" fill className="object-cover rounded-lg"/>
           </div>
         </div>
 
