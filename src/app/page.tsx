@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import { Search } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
@@ -8,14 +8,24 @@ import ProjectList from '@/components/ProjectList';
 import DonationData from '@/components/DonationData';
 import CheckTab from '@/components/CheckTab';
 import TaxTab from '@/components/TaxTab';
+import { projects } from '@/data/projects';
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState('projects');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filteredProjects, setFilteredProjects] = useState(projects);
+
+  useEffect(() => {
+    const results = projects.filter(project =>
+      project.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    setFilteredProjects(results);
+  }, [searchQuery]);
 
   const renderTabContent = () => {
     switch (activeTab) {
       case 'projects':
-        return <ProjectList />;
+        return <ProjectList projects={filteredProjects} />;
       case 'data':
         return <DonationData />;
       case 'check':
@@ -23,7 +33,7 @@ export default function HomePage() {
       case 'tax':
         return <TaxTab />;
       default:
-        return <ProjectList />;
+        return <ProjectList projects={filteredProjects} />;
     }
   };
 
@@ -47,6 +57,8 @@ export default function HomePage() {
           <input
             type="text"
             placeholder="ค้นหาโครงการ"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-white border-2 border-gray-300 rounded-full py-3 pl-6 pr-12 text-lg outline-none focus:border-purple-500 transition-colors"
           />
           <Search className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400" size={24} />

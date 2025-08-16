@@ -1,8 +1,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { projects } from '@/data/projects';
 
-export default function ProjectList() {
+interface Project {
+  id: string;
+  title: string;
+  image: string;
+  date: string;
+  time: string;
+}
+
+interface ProjectListProps {
+  projects: Project[];
+}
+
+export default function ProjectList({ projects }: ProjectListProps) {
+  if (projects.length === 0) {
+    return (
+      <section className="text-center py-10">
+        <p className="text-gray-600">No projects found.</p>
+      </section>
+    );
+  }
+
   return (
     <section className="space-y-6 pb-24">
       {projects.map((project) => (
