@@ -15,7 +15,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <footer className="absolute bottom-0 left-0 w-full bg-white/80 backdrop-blur-sm rounded-b-3xl p-2 z-10">
+    <footer className="w-full p-2 bg-transparent">
       <div className="flex justify-around items-center h-20 bg-white rounded-full shadow-inner">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
