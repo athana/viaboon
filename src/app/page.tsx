@@ -6,9 +6,26 @@ import { Search } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import ProjectList from '@/components/ProjectList';
 import DonationData from '@/components/DonationData';
+import CheckTab from '@/components/CheckTab';
+import TaxTab from '@/components/TaxTab';
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState('projects');
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'projects':
+        return <ProjectList />;
+      case 'data':
+        return <DonationData />;
+      case 'check':
+        return <CheckTab />;
+      case 'tax':
+        return <TaxTab />;
+      default:
+        return <ProjectList />;
+    }
+  };
 
   return (
     <MobileLayout>
@@ -48,13 +65,20 @@ export default function HomePage() {
           className={`py-3 px-2 ${activeTab === 'data' ? 'text-purple-600 border-b-4 border-purple-600' : ''}`}>
           ข้อมูล
         </button>
-        <button className="py-3 px-2">ตรวจสอบ</button>
-        <button className="py-3 px-2">ยื่นภาษี</button>
+        <button 
+          onClick={() => setActiveTab('check')}
+          className={`py-3 px-2 ${activeTab === 'check' ? 'text-purple-600 border-b-4 border-purple-600' : ''}`}>
+          ตรวจสอบ
+        </button>
+        <button 
+          onClick={() => setActiveTab('tax')}
+          className={`py-3 px-2 ${activeTab === 'tax' ? 'text-purple-600 border-b-4 border-purple-600' : ''}`}>
+          ยื่นภาษี
+        </button>
       </nav>
 
       {/* Content based on active tab */}
-      {activeTab === 'projects' && <ProjectList />}
-      {activeTab === 'data' && <DonationData />}
+      {renderTabContent()}
 
     </MobileLayout>
   );
