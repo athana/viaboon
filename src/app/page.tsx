@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Search } from "lucide-react";
+import Link from "next/link";
 import MobileLayout from "@/components/MobileLayout";
 
 export default function HomePage() {
@@ -40,36 +41,39 @@ export default function HomePage() {
       {/* Project Cards */}
       <section className="space-y-6 pb-24">
         {/* Card 1 */}
-        <div className="rounded-2xl overflow-hidden shadow-lg bg-white">
-          <div className="relative h-48">
-            <Image src="/assets/project_education.jpeg" alt="การศึกษา" fill className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
-              <h2 className="text-white font-bold text-2xl">การศึกษา</h2>
-              <div className="flex items-center text-white/90 text-sm mt-2">
-                <span>9 May, 2024</span>
-                <span className="mx-2">|</span>
-                <span>10PM - 01AM</span>
+        <Link href="/project/1">
+          <div className="rounded-2xl overflow-hidden shadow-lg bg-white active:scale-95 transition-transform duration-200">
+            <div className="relative h-48">
+              <Image src="/assets/project_education.jpeg" alt="การศึกษา" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
+                <h2 className="text-white font-bold text-2xl">การศึกษา</h2>
+                <div className="flex items-center text-white/90 text-sm mt-2">
+                  <span>9 May, 2024</span>
+                  <span className="mx-2">|</span>
+                  <span>10PM - 01AM</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Card 2 */}
-        <div className="rounded-2xl overflow-hidden shadow-lg bg-white">
-          <div className="relative h-48">
-            <Image src="/assets/project_flood.jpeg" alt="น้ำท่วมเชียงราย" fill className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
-              <h2 className="text-white font-bold text-2xl">น้ำท่วมเชียงราย</h2>
-              <div className="flex items-center text-white/90 text-sm mt-2">
-                <span>9 May, 2024</span>
-                <span className="mx-2">|</span>
-                <span>10PM - 01AM</span>
+        <Link href="/project/2">
+          <div className="rounded-2xl overflow-hidden shadow-lg bg-white active:scale-95 transition-transform duration-200">
+            <div className="relative h-48">
+              <Image src="/assets/project_flood.jpeg" alt="น้ำท่วมเชียงราย" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent p-4 flex flex-col justify-end">
+                <h2 className="text-white font-bold text-2xl">น้ำท่วมเชียงราย</h2>
+                <div className="flex items-center text-white/90 text-sm mt-2">
+                  <span>9 May, 2024</span>
+                  <span className="mx-2">|</span>
+                  <span>10PM - 01AM</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Link>
       </section>
     </MobileLayout>
   );
 }
-
