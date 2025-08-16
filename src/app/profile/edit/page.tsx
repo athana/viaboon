@@ -1,6 +1,6 @@
-import MobileLayout from '@/components/MobileLayout';
-import { ArrowLeft, User, Mail, Phone } from 'lucide-react';
-import Link from 'next/link';
+import MobileLayout from '@/components/MobileLayout'
+import { ArrowLeft, User, Mail, Phone } from 'lucide-react'
+import Link from 'next/link'
 
 export default function EditProfilePage() {
   return (
@@ -16,15 +16,27 @@ export default function EditProfilePage() {
         <div className="space-y-4">
           <div className="flex items-center">
             <User className="text-gray-500 mr-3" />
-            <input type="text" defaultValue="สมหมาย ใจดี" className="w-full p-3 bg-gray-100 rounded-lg" />
+            <input
+              type="text"
+              defaultValue="สมหมาย ใจดี"
+              className="w-full p-3 bg-gray-100 rounded-lg"
+            />
           </div>
           <div className="flex items-center">
             <Mail className="text-gray-500 mr-3" />
-            <input type="email" defaultValue="sommai.j@example.com" className="w-full p-3 bg-gray-100 rounded-lg" />
+            <input
+              type="email"
+              defaultValue="sommai.j@example.com"
+              className="w-full p-3 bg-gray-100 rounded-lg"
+            />
           </div>
           <div className="flex items-center">
             <Phone className="text-gray-500 mr-3" />
-            <input type="tel" defaultValue="081-234-5678" className="w-full p-3 bg-gray-100 rounded-lg" />
+            <input
+              type="tel"
+              defaultValue="081-234-5678"
+              className="w-full p-3 bg-gray-100 rounded-lg"
+            />
           </div>
         </div>
 
@@ -35,5 +47,5 @@ export default function EditProfilePage() {
         </div>
       </div>
     </MobileLayout>
-  );
+  )
 }

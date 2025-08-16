@@ -23,7 +23,7 @@ export const donationHistory = [
     status: 'สำเร็จ',
     projectId: '1',
   },
-    {
+  {
     id: 'txn_4',
     projectName: 'น้ำท่วมเชียงราย',
     amount: 100,
@@ -31,4 +31,4 @@ export const donationHistory = [
     status: 'สำเร็จ',
     projectId: '2',
   },
-];
+]

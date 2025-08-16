@@ -1,6 +1,6 @@
-import MobileLayout from '@/components/MobileLayout';
-import { ArrowLeft, Bell, Lock, Globe } from 'lucide-react';
-import Link from 'next/link';
+import MobileLayout from '@/components/MobileLayout'
+import { ArrowLeft, Bell, Lock, Globe } from 'lucide-react'
+import Link from 'next/link'
 
 export default function SettingsPage() {
   return (
@@ -16,7 +16,7 @@ export default function SettingsPage() {
         <div className="space-y-3">
           <div className="bg-white p-4 rounded-lg flex justify-between items-center shadow-sm">
             <div className="flex items-center">
-              <Bell className="text-gray-600 mr-4" size={24}/>
+              <Bell className="text-gray-600 mr-4" size={24} />
               <span className="font-semibold text-gray-700">Notifications</span>
             </div>
             {/* This would be a toggle switch in a real app */}
@@ -26,13 +26,13 @@ export default function SettingsPage() {
           </div>
           <div className="bg-white p-4 rounded-lg flex justify-between items-center shadow-sm">
             <div className="flex items-center">
-              <Lock className="text-gray-600 mr-4" size={24}/>
+              <Lock className="text-gray-600 mr-4" size={24} />
               <span className="font-semibold text-gray-700">Privacy</span>
             </div>
           </div>
           <div className="bg-white p-4 rounded-lg flex justify-between items-center shadow-sm">
             <div className="flex items-center">
-              <Globe className="text-gray-600 mr-4" size={24}/>
+              <Globe className="text-gray-600 mr-4" size={24} />
               <span className="font-semibold text-gray-700">Language</span>
             </div>
             <span className="text-gray-500">English</span>
@@ -40,5 +40,5 @@ export default function SettingsPage() {
         </div>
       </div>
     </MobileLayout>
-  );
+  )
 }

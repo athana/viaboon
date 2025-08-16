@@ -1,7 +1,11 @@
-import Header from './Header';
-import BottomNav from './BottomNav';
+import Header from './Header'
+import BottomNav from './BottomNav'
 
-export default function MobileLayout({ children }: { children: React.ReactNode }) {
+export default function MobileLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <div className="bg-gray-200 flex justify-center items-center min-h-screen font-sans">
       <div className="w-full max-w-sm bg-[#F9FAFB] rounded-3xl shadow-lg flex flex-col h-[844px]">
@@ -12,5 +16,5 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
         <BottomNav />
       </div>
     </div>
-  );
+  )
 }

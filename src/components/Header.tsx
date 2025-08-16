@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { Menu, Bell } from "lucide-react";
+import Image from 'next/image'
+import { Menu, Bell } from 'lucide-react'
 
 export default function Header() {
   return (
@@ -15,5 +15,5 @@ export default function Header() {
       </div>
       <Bell className="text-gray-700" size={28} />
     </header>
-  );
+  )
 }

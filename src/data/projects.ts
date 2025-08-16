@@ -3,7 +3,8 @@ export const projects = [
     id: '1',
     title: 'การศึกษาเพื่อเด็กด้อยโอกาส',
     tag: 'การศึกษา',
-    description: 'มอบโอกาสทางการศึกษาเพื่ออนาคตที่สดใสของเด็กๆ ในพื้นที่ห่างไกล',
+    description:
+      'มอบโอกาสทางการศึกษาเพื่ออนาคตที่สดใสของเด็กๆ ในพื้นที่ห่างไกล',
     image: '/assets/project_education.jpeg',
     date: '2024-05-10',
     time: '14:30',
@@ -35,4 +36,4 @@ export const projects = [
     date: '2024-06-05',
     time: '11:00',
   },
-];
+]
