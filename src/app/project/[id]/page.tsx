@@ -5,12 +5,13 @@ import Link from 'next/link'
 
 import { projects } from '@/data/projects'
 
-export default function ProjectDetailPage({
+export default async function ProjectDetailPage({
   params,
 }: {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }) {
-  const project = projects.find((p) => p.id === params.id)
+  const { id } = await params
+  const project = projects.find((p) => p.id === id)
 
   if (!project) {
     return (
