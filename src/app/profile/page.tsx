@@ -1,8 +1,16 @@
+"use client";
+
 import MobileLayout from '@/components/MobileLayout';
 import Image from 'next/image';
 import { ChevronRight, Edit, Settings, LogOut, Gift } from 'lucide-react';
+import Link from 'next/link';
 
 export default function ProfilePage() {
+  const handleLogout = () => {
+    // In a real app, you'd handle proper logout logic
+    alert('Logout button clicked!');
+  };
+
   return (
     <MobileLayout>
       <div className="p-4">
@@ -17,28 +25,28 @@ export default function ProfilePage() {
 
         {/* Menu Options */}
         <div className="space-y-3">
-          <button className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left">
+          <Link href="/profile/edit" className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left">
             <div className="flex items-center">
               <Edit className="text-gray-600 mr-4" size={24}/>
               <span className="font-semibold text-gray-700">Edit Profile</span>
             </div>
             <ChevronRight className="text-gray-400"/>
-          </button>
-          <button className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left">
+          </Link>
+          <Link href="/profile/history" className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left">
             <div className="flex items-center">
               <Gift className="text-gray-600 mr-4" size={24}/>
               <span className="font-semibold text-gray-700">Donation History</span>
             </div>
             <ChevronRight className="text-gray-400"/>
-          </button>
-          <button className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left">
+          </Link>
+          <Link href="/profile/settings" className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left">
             <div className="flex items-center">
               <Settings className="text-gray-600 mr-4" size={24}/>
               <span className="font-semibold text-gray-700">Settings</span>
             </div>
             <ChevronRight className="text-gray-400"/>
-          </button>
-          <button className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left mt-6">
+          </Link>
+          <button onClick={handleLogout} className="w-full bg-white p-4 rounded-lg flex justify-between items-center shadow-sm text-left mt-6">
             <div className="flex items-center">
               <LogOut className="text-red-500 mr-4" size={24}/>
               <span className="font-semibold text-red-500">Logout</span>
