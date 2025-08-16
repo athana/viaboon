@@ -1,22 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-
-const projects = [
-  {
-    id: '1',
-    title: 'การศึกษา',
-    image: '/assets/project_education.jpeg',
-    date: '9 May, 2024',
-    time: '10PM - 01AM',
-  },
-  {
-    id: '2',
-    title: 'น้ำท่วมเชียงราย',
-    image: '/assets/project_flood.jpeg',
-    date: '9 May, 2024',
-    time: '10PM - 01AM',
-  },
-];
+import { projects } from '@/data/projects';
 
 export default function ProjectList() {
   return (

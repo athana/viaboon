@@ -3,15 +3,20 @@ import Image from 'next/image';
 import { Heart, Share2, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
+import { projects } from '@/data/projects';
+
 export default function ProjectDetailPage({ params }: { params: { id: string } }) {
-  // In a real app, you would fetch project data based on params.id
-  const project = {
-    id: params.id,
-    title: 'ต่อลมหายใจให้น้องได้เรียนจบ',
-    tag: '@Save Drop Out Students',
-    description: 'เงินบริจาคของคุณจะเป็นทุนการศึกษาให้กับเด็กนักเรียนในโรงเรียนขนาดเล็กในภาคตะวันออกเฉียงเหนือของประเทศไทย 150 คน',
-    image: '/assets/project_education.jpeg',
-  };
+  const project = projects.find(p => p.id === params.id);
+
+  if (!project) {
+    return (
+      <MobileLayout>
+        <div className="text-center py-10">
+          <h1 className="text-2xl font-bold">Project not found</h1>
+        </div>
+      </MobileLayout>
+    );
+  }
 
   return (
     <MobileLayout>
